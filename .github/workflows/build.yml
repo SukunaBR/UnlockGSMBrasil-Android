@@ -38,6 +38,11 @@ jobs:
           SETTINGS=$(find extracted -name settings.gradle.kts -o -name settings.gradle | head -n 1)
           PROJECT_DIR=$(dirname "$SETTINGS")
           cd "$PROJECT_DIR"
+
+          touch gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
+          echo "android.enableJetifier=true" >> gradle.properties
+
           gradle assembleDebug
 
       - name: Upload APK
